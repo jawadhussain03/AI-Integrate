@@ -7,5 +7,5 @@
   tasks:
   - name: Include role to display disk usage
     ansible.builtin.include_role:
-      role: disk_usage
+      role: ../roles/disk_usage
 ...
