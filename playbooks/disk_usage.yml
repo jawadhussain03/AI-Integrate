@@ -5,7 +5,12 @@
   gather_facts: false
 
   tasks:
-  - name: Include role to display disk usage
-    ansible.builtin.include_role:
-      role: ../roles/disk_usage
+    - name: Execute df -h command
+      ansible.builtin.command: "df -h"
+      register: disk_usage
+
+    - name: Display disk usage
+      ansible.builtin.debug:
+        var: disk_usage.stdout_lines
 ...
+
